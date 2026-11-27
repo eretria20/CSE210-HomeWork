@@ -14,13 +14,17 @@ public class BreathingActivity : Activity
 
         while (DateTime.Now < endTime)
         {
+            int remaining = (int)Math.Ceiling((endTime - DateTime.Now).TotalSeconds);
+            if (remaining <= 0) break;
+
             Console.Write("\n\nBreathe in...");
-            ShowCountDown(4);
+            ShowCountDown(Math.Min(4, remaining));
 
-            if (DateTime.Now >= endTime) break;
+            remaining = (int)Math.Ceiling((endTime - DateTime.Now).TotalSeconds);
+            if (remaining <= 0) break;
 
-            Console.Write("\nNow breath out...");
-            ShowCountDown(5);
+            Console.Write("\nNow breathe out...");
+            ShowCountDown(Math.Min(6, remaining));
         }
 
         Console.WriteLine();

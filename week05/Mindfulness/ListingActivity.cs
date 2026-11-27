@@ -54,21 +54,44 @@ public class ListingActivity : Activity
     }
 
     private List<string> GetListFromUser()
-    {
-        List<string> userList = new List<string>();
-        DateTime endTime = DateTime.Now.AddSeconds(_duration);
+{
+    List<string> userList = new List<string>();
+    DateTime endTime = DateTime.Now.AddSeconds(_duration);
+    string currentInput = "";
 
-        while (DateTime.Now < endTime)
+    Console.Write("> ");
+
+    while (DateTime.Now < endTime)
+    {
+        if (Console.KeyAvailable)
         {
-            Console.Write("> ");
-            string input = Console.ReadLine();
-            if (!string.IsNullOrWhiteSpace(input))
+            ConsoleKeyInfo key = Console.ReadKey(intercept: true);
+
+            if (key.Key == ConsoleKey.Enter)
             {
-                userList.Add(input);
+                Console.WriteLine();
+                if (!string.IsNullOrWhiteSpace(currentInput))
+                {
+                    userList.Add(currentInput);
+                }
+                currentInput = "";
+                Console.Write("> ");
+            }
+            else if (key.Key == ConsoleKey.Backspace && currentInput.Length > 0)
+            {
+                currentInput = currentInput.Substring(0, currentInput.Length - 1);
+                Console.Write("\b \b");
+            }
+            else if (!char.IsControl(key.KeyChar))
+            {
+                currentInput += key.KeyChar;
+                Console.Write(key.KeyChar);
             }
         }
-
-        return userList;
     }
+
+    Console.WriteLine();
+    return userList;
+}
 
 }

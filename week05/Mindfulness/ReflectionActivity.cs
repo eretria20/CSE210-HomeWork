@@ -53,12 +53,12 @@ public ReflectionActivity() : base(
 
         while (DateTime.Now < endTime)
         {
-            Console.Write($"\n> {GetRandomQuestion()}");
-            ShowSpinner(7);
-        }
+            int remaining = (int)Math.Ceiling((endTime - DateTime.Now).TotalSeconds);
+            if (remaining <= 0) break;
 
-        Console.WriteLine();
-        DisplayEndingMessage();
+            Console.Write($"\n> {GetRandomQuestion()} ");
+            ShowSpinner(Math.Min(8, remaining));
+        }
     }
 
     private string GetRandomPrompt()
