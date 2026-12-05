@@ -19,7 +19,7 @@ public class SimpleGoal : Goal
         Console.WriteLine("This goal is already completed!");
         return 0;
     }
-
+//   public override bool IsComplete() => false;
     public override bool IsComplete() => _isComplete;
 
     public override string GetStringRepresentation()

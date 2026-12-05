@@ -4,7 +4,7 @@ public class NegativeGoal : Goal
     : base(name, description, points)
     {
     }
-
+//   public override int RecordEvent()
     public override int RecordEvent()
     {
         return -Math.Abs(GetPoints());

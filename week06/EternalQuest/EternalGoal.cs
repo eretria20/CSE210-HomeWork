@@ -9,7 +9,7 @@ public class EternalGoal : Goal
     {
         return GetPoints();
     }
-
+//   public override bool IsComplete() => false;
     public override bool IsComplete() => false;
 
     public override string GetStringRepresentation()

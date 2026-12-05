@@ -11,7 +11,7 @@ public abstract class Goal
         _description = description;
         _points = points;
     }
-
+//   public override int RecordEvent()
     public string GetName() => _ShortName;
     public string GetDescription()=> _description;
     public int GetPoints() => _points;

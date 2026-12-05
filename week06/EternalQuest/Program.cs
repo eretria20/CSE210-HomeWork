@@ -5,7 +5,7 @@
 ///   from "Apprentice Seeker" to "Legendary Ninja Unicorn", with celebration message on level-up.
 
 using System;
-
+// <summary>
 class Program
 {
     static void Main(string[] args)

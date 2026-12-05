@@ -85,6 +85,12 @@ public class GoalManager
         Console.Write("Which type of goal would you like to create? ");
         string type = Console.ReadLine();
 
+        if (type != "1" && type != "2" && type != "3" && type != "4")
+        {
+            Console.WriteLine("Invalid goal type. Returning to main menu.");
+            return;
+        }
+
         Console.Write("What is the name of your goal? ");
         string name = Console.ReadLine();
 
@@ -92,7 +98,7 @@ public class GoalManager
         string description = Console.ReadLine();
 
         Console.Write("What is the amount of points associated with this goal? ");
-        int points = int.Parse(Console.ReadLine());
+        int points = GetValidInt("What is the amount of points associated with this goal? ");
 
         if (type == "1")
         {
@@ -104,11 +110,8 @@ public class GoalManager
         }
         else if (type == "3")
         {
-            Console.Write("How many times does this goal need to be accomplished for bonus? ");
-            int target = int.Parse(Console.ReadLine());
-
-            Console.Write("What is the bonus for accomplishing it that many times? ");
-            int bonus = int.Parse(Console.ReadLine());
+            int target = GetValidInt("How many times does this goal need to be accomplished for bonus? ");
+            int bonus = GetValidInt("What is the bonus for accomplishing it that many times? ");
 
             _goals.Add(new ChecklistGoal(name, description, points, target,bonus));
         }
@@ -136,8 +139,8 @@ public class GoalManager
             Console.WriteLine($"{i + 1}. {_goals[i].GetName()}");
         }
 
-        Console.Write("Which goal did you accomplish? ");
-        int index = int.Parse(Console.ReadLine()) - 1;
+        int choice = GetValidInt("Which goal did you accomplish? ");
+        int index = choice - 1;
 
         if (index >= 0 && index <_goals.Count)
         {
@@ -162,7 +165,7 @@ public class GoalManager
         }
         else
         {
-            Console.WriteLine("Invalid selection.");
+            Console.WriteLine("Invalid selection. That goal number does not exist.");
         }
     }
 
@@ -221,5 +224,21 @@ public class GoalManager
             }
         }
         Console.WriteLine("Goals loaded successfully.");
+    }
+
+    private int GetValidInt(string prompt)
+    {
+        int value;
+        while (true)
+        {
+            Console.Write(prompt);
+            string input = Console.ReadLine();
+            
+            if (int.TryParse(input, out value))
+            {
+                return value;
+            }
+            Console.WriteLine("Invalid input. Please enter a valid number.");
+        }
     }
 }
