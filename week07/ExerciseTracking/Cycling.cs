@@ -19,6 +19,7 @@ public class Cycling : Activity
 
     public override double GetPace()
     {
-        return 60 / _speed;
+        if (_speed == 0) return 0;
+        return  60 / _speed;
     }
 }

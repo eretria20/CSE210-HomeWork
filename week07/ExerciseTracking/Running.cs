@@ -14,11 +14,13 @@ public class Running : Activity
 
     public override double GetSpeed()
     {
+        if(GetMinutes() == 0) return 0;
         return (_distance / GetMinutes()) * 60;
     }
 
     public override double GetPace()
     {
+       if (_distance == 0) return 0;
         return GetMinutes() / _distance;
     }
 }

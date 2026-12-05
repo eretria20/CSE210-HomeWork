@@ -14,11 +14,14 @@ class Swimming : Activity
 
     public override double GetSpeed()
     {
+        if(GetMinutes() == 0) return 0;
         return (GetDistance() / GetMinutes()) * 60;
     }
 
     public override double GetPace()
     {
+       double distance = GetDistance();
+        if (GetDistance() == 0) return 0;
         return GetMinutes() / GetDistance();
     }
 }
